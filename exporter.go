@@ -232,7 +232,7 @@ func RunExporter(constructor exporter.ExporterFn) error {
 }
 
 func RunExporterOn(constructor exporter.ExporterFn, listener net.Listener) error {
-	server := grpc.NewServer()
+	server := grpc.NewServer(serverOptions()...)
 
 	gexporter.RegisterExporterServer(server, &exporterPluginServer{
 		constructor: constructor,

@@ -174,7 +174,7 @@ func RunStorage(constructor storage.StoreFn) error {
 }
 
 func RunStorageOn(constructor storage.StoreFn, listener net.Listener) error {
-	server := grpc.NewServer()
+	server := grpc.NewServer(serverOptions()...)
 
 	gstorage.RegisterStoreServer(server, &storagePluginServer{
 		constructor: constructor,

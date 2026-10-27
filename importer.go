@@ -191,7 +191,7 @@ func RunImporter(constructor importer.ImporterFn) error {
 }
 
 func RunImporterOn(constructor importer.ImporterFn, listener net.Listener) error {
-	server := grpc.NewServer()
+	server := grpc.NewServer(serverOptions()...)
 	gimporter.RegisterImporterServer(server, &importerPluginServer{
 		constructor: constructor,
 	})
