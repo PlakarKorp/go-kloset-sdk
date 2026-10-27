@@ -37,6 +37,8 @@ func (l *singleConnListener) Addr() net.Addr {
 // It returns the net.Conn and a Listener wrapping it.
 func InitConn() (net.Conn, net.Listener, error) {
 	conn := NewStdioConn()
+	growPipe(conn.stdin)
+	growPipe(conn.stdout)
 
 	ch := make(chan struct{})
 	var mtx sync.Mutex
